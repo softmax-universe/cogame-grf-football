@@ -11,7 +11,7 @@
       ],
       "env": {
         "COWORLD_LLM_ENABLED": "true",
-        "COWORLD_LLM_MODEL": "anthropic/claude-haiku-4.5"
+        "COWORLD_LLM_MODEL": "anthropic/claude-haiku-5.5"
       },
       "source_url": "https://github.com/softmax-universe/cogame-grf-football/tree/main"
     },
@@ -447,7 +447,7 @@
       ],
       "env": {
         "COWORLD_LLM_ENABLED": "true",
-        "COWORLD_LLM_MODEL": "anthropic/claude-haiku-4.5",
+        "COWORLD_LLM_MODEL": "anthropic/claude-haiku-5.5",
         "PLAYER_PROMPT": "Play smart team football for your shirt using the match view. Support teammates in possession, press when closest to the ball, hold shape defensively, shoot inside 22 metres, and manage stamina across both halves.",
         "PLAYER_POLICY_LABEL": "grf-football-model"
       },
