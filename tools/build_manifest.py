@@ -96,7 +96,7 @@ manifest = {
             "run": ["/bin/grf-football"],
             "env": {
                 "COWORLD_LLM_ENABLED": "true",
-                "COWORLD_LLM_MODEL": "anthropic/claude-haiku-4.5",
+                "COWORLD_LLM_MODEL": "anthropic/claude-haiku-5.5",
             },
             "source_url": REPO + "/tree/main",
         },
@@ -234,7 +234,7 @@ manifest = {
             "run": ["/bin/grf-football-player"],
             "env": {
                 "COWORLD_LLM_ENABLED": "true",
-                "COWORLD_LLM_MODEL": "anthropic/claude-haiku-4.5",
+                "COWORLD_LLM_MODEL": "anthropic/claude-haiku-5.5",
                 "PLAYER_PROMPT": (
                     "Play smart team football for your shirt using the match "
                     "view. Support teammates in possession, press when "

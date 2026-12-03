@@ -93,7 +93,7 @@ proc mockLlmHandler(request: Request) =
       "id": "msg_test_" & $n,
       "type": "message",
       "role": "assistant",
-      "model": "anthropic/claude-haiku-4.5",
+      "model": "anthropic/claude-haiku-5.5",
       "stop_reason": "end_turn",
       "content": [{"type": "text", "text": text}]
     })
@@ -108,7 +108,7 @@ proc mockLlmHandler(request: Request) =
       "id": "msg_ambig_" & $n,
       "type": "message",
       "role": "assistant",
-      "model": "anthropic/claude-haiku-4.5",
+      "model": "anthropic/claude-haiku-5.5",
       "stop_reason": "end_turn",
       "content": [{"type": "text", "text": text}]
     })
@@ -121,7 +121,7 @@ proc mockLlmHandler(request: Request) =
       "id": "msg_tackle_" & $n,
       "type": "message",
       "role": "assistant",
-      "model": "anthropic/claude-haiku-4.5",
+      "model": "anthropic/claude-haiku-5.5",
       "stop_reason": "end_turn",
       "content": [{"type": "text", "text": text}]
     })
