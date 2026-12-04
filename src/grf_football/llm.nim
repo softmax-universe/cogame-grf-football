@@ -166,6 +166,17 @@ proc requestFor*(client: LlmClient, system, user: string, slot: int): LlmRequest
     body["model"] = %client.model
     if client.model == "anthropic/claude-haiku-5.5":
       body["thinking"] = %*{"type": "disabled"}
+      let point = %*{"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}
+      let cog = %*{"type": "object", "additionalProperties": false, "required": ["intent", "target"],
+        "properties": {"id": {"type": "string"}, "intent": {"type": "string", "enum": ["press", "hold_shape", "make_run", "support", "drop_deep", "carry", "switch_play", "shadow"]},
+          "target": point, "say": {"type": "string"}, "on_ball": {"type": "string", "enum": ["shoot", "pass_short", "pass_long", "pass_high", "dribble", "hold"]},
+          "pass_to": {"type": "string"}, "sprint": {"type": "string", "enum": ["auto", "always", "never"]},
+          "tackle": {"type": "string", "enum": ["auto", "never"]},
+          "role": {"type": "string", "enum": ["striker", "winger", "playmaker", "anchor"]}}}
+      body["output_config"] = %*{"format": {"type": "json_schema", "schema": {
+        "type": "object", "additionalProperties": false, "required": ["cogs"],
+        "properties": {"cogs": {"type": "array", "minItems": 1, "maxItems": 1, "items": cog},
+          "note": {"type": "string"}}}}}
     result.headers["anthropic-version"] = AnthropicVersion
     result.url = client.sidecarEndpoint & "/v1/messages"
   else:
